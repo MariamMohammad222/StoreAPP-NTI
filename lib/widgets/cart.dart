@@ -5,21 +5,17 @@ import 'package:flutter_application_1/models/cartmodel.dart';
 class cart extends StatelessWidget {
    cart({
     Key? key,
-    required this.name, 
-    required this.image,
-    required this.price,});
+   required this.productmodel});
    
-    String name;
-  String image;
-  double price;
     
+    final Productmodel productmodel ;
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => DetailsOfProducts(productmodel: Productmodel(name: name, image: image, price: price.toString(),),
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => DetailsOfProducts(productmodel: productmodel,)));  
           
-        )));
+        
       },
       child: Card(
                  
@@ -36,7 +32,7 @@ class cart extends StatelessWidget {
                        
                          
                           Stack(children: [
-                             Image.network( image   ,fit: BoxFit.fill ,width: double.infinity,height:150,),
+                             Image.network( productmodel.image!  ,fit: BoxFit.fill ,width: double.infinity,height:150,),
                              Positioned(
                                top: 10,
                                right: 5,
@@ -51,11 +47,11 @@ class cart extends StatelessWidget {
                                      child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                         Text(name,style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
+                                         Text(productmodel.name!,style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
                                          Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(price.toString() , style: TextStyle(fontSize: 14 , fontWeight: FontWeight.w600),),
+                                        Text(productmodel.price.toString(), style: TextStyle(fontSize: 14 , fontWeight: FontWeight.w600),),
                                         Container(
                                           width: 24,
                                           height: 24,

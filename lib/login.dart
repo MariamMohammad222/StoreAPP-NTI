@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/SignUP.dart';
 import 'package:flutter_application_1/product.dart';
@@ -13,13 +14,29 @@ class Login extends StatefulWidget {
   @override
   State<Login> createState() => _LoginState();
 }
+TextEditingController emailController = TextEditingController();
+TextEditingController passwordController = TextEditingController();
+final dio=Dio();
+Future<void> loginn() async {
+  try {
+    Response response = await dio.post(
+      "https://accessories-eshop.runasp.net/api/auth/login",
+      data: {
 
+        "email": emailController.text,
+      "password": passwordController.text
+
+      },
+    );
+    print(response.data);
+  } catch (e) {
+    print(e);
+  }
+}
 class _LoginState extends State<Login> {
   bool _isObscure = true;
   bool isChecked = false;
   final _formKey = GlobalKey<FormState>();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -148,6 +165,7 @@ class _LoginState extends State<Login> {
                 ElevatedButton(onPressed: (){
                   if(_formKey.currentState!.validate()){
                     Navigator.push(context, MaterialPageRoute(builder: (context) => Product(),));
+                     loginn();
                   }
                   print(emailController.text);
                   print(passwordController.text);

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/models/cartmodel.dart';
 import 'package:flutter_application_1/product.dart';
 import 'package:flutter_application_1/widgets/cart.dart';
 
@@ -24,9 +25,10 @@ Future<List<dynamic>> getproductsbycategory() async {
        
       
       
-     setState(() {
-       productsdata = response.data['products'];
-     });
+        for ( Map<String, dynamic> item in response.data['products']) {
+          
+            productsdata.add(Productmodel.fromJson(item));  
+        }
     
   } catch (e) {
     print(e);
@@ -69,10 +71,8 @@ Future<List<dynamic>> getproductsbycategory() async {
                           itemCount: productsdata.length,
                           itemBuilder: (context, index) {
                             return cart(
-                              name: productsdata[index]['title'],
-                              image: productsdata[index]['thumbnail'],
-                              price: productsdata[index]['price'],
-                            );
+                              productmodel:Productmodel.fromJson(productsdata[index]),   );
+                            
                           },
                         );
                       } 

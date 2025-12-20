@@ -17,20 +17,40 @@ class LoginScreen extends StatefulWidget {
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
-
+TextEditingController passwordControllerr = TextEditingController();
+TextEditingController emailControllerr = TextEditingController();
+TextEditingController firstNameController = TextEditingController();
+TextEditingController lastNameController = TextEditingController();
+  
 
 final dio=Dio();
 getallproducts() async{
-   final  Response= await dio.get("https://dummyjson.com/products");
-   log(Response.toString());
+     Response response = await dio.get("https://dummyjson.com/products");
+   log(response.toString());
+}
+Future<void> register() async {
+  try {
+    Response response = await dio.post(
+      "https://accessories-eshop.runasp.net/api/auth/register",
+      data: {
+        "email": emailControllerr.text,
+        "password": passwordControllerr.text,
+        "firstName": firstNameController.text,
+        "lastName": lastNameController.text
+      },
+    );
+
+    log(response.toString());
+  } catch (e) {
+    print(e);
+  }
 }
 class _LoginScreenState extends State<LoginScreen> {
   bool _isObscure = true;
 bool isChecked = false;
 
 final _formKey = GlobalKey<FormState>();
-TextEditingController passwordController = TextEditingController();
-TextEditingController emailController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +84,7 @@ TextEditingController emailController = TextEditingController();
             
                 SizedBox(height: 40),
                 Textformfieldd(
-                  controller: emailController,
+                  controller: emailControllerr,
                   validator: (value) => Validator.validateEmail(value!),
                   
                   text1: 'Email Address',
@@ -112,7 +132,7 @@ TextEditingController emailController = TextEditingController();
                     },
                   ),
                   obscureText: _isObscure,
-                  controller: passwordController,
+                  controller: passwordControllerr,
                 ),
             
                 SizedBox(height: 20),
@@ -165,17 +185,17 @@ TextEditingController emailController = TextEditingController();
             
                 
                 ElevatedButton(onPressed: (){
-                 if(_formKey.currentState!.validate()){
+                 //if(_formKey.currentState!.validate()){
                     Navigator.push(context, MaterialPageRoute(builder: (context) => Product()
                     
                     
-                     )
+                    )
                     );
                     
                      
                   
                     
-                   } 
+                  // } 
                    getallproducts();
                 }, 
                 style: ButtonStyle(

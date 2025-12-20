@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_application_1/SignUP.dart';
+import 'package:flutter_application_1/add-product.dart';
 
 import 'package:flutter_application_1/details.Product.dart';
 import 'package:flutter_application_1/editpiofile.dart';
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           
           debugShowCheckedModeBanner: false,
-          home: Login(),
+          home: AddProduct(),
         );
       },
     );

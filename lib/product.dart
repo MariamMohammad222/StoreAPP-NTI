@@ -14,7 +14,7 @@ class Product extends StatefulWidget {
   
   final dio=Dio();
   List<dynamic> category=[];
-  List<dynamic> productsdata=[];
+  List<Productmodel> productsdata=[];
   late Future<List<dynamic>> productsFuture;
  
 class _ProductState extends State<Product> {
@@ -27,9 +27,12 @@ class _ProductState extends State<Product> {
  Future<List<dynamic>> getallproducts() async {
   Response response = await dio.get("https://dummyjson.com/products");
   
-  Map<String, dynamic> data = response.data;
-  productsdata = data['products'];
-
+  
+  
+   for ( Map<String, dynamic> item in response.data['products']) {
+     
+      productsdata.add(Productmodel.fromJson(item));
+   }
 
  setState(() {
    
@@ -168,9 +171,7 @@ Future<List<dynamic>> getproductsbycategory(String category) async {
                       itemCount: productsdata.length,
                       itemBuilder: (context, index) {
                         return cart(
-                          name: productsdata[index]['title'],
-                          image: productsdata[index]['thumbnail'],
-                          price: productsdata[index]['price'],
+                          productmodel: productsdata[index],
                         );
                       },
                     );
